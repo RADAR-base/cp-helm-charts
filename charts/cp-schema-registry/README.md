@@ -123,6 +123,27 @@ The configuration parameters in this section control the resources requested and
 | `ingress.tls[0].hosts[0]`        | TLS hosts                                  | `chart-example.local`                                   |
 | `ingress.tls[0].secretName`      | TLS Secret (certificates)                  | `chart-example-tls`                                     |
 
+### Gateway API
+
+An `HTTPRoute` resource, as an alternative to the ingress above. Opt-in: requires the Gateway API CRDs and a Gateway controller (e.g. NGINX Gateway Fabric) to be installed, and the parent Gateway (`gatewayAPI.parentRef.name`) to already exist.
+
+| Parameter                              | Description                                                        | Default                     |
+| --------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+| `gatewayAPI.enabled`                    | Enable Gateway API `HTTPRoute` resource                              | `false`                      |
+| `gatewayAPI.annotations`                | Annotations to add to the `HTTPRoute`                                | `{}`                         |
+| `gatewayAPI.parentRef.name`             | Name of the Gateway the `HTTPRoute` attaches to                      | `radar-base-k8s-gateway`     |
+| `gatewayAPI.parentRef.namespace`        | Namespace of the Gateway (defaults to the release namespace)         | `""`                         |
+| `gatewayAPI.hostnames`                  | Hostnames the `HTTPRoute` accepts requests for                       | `["chart-example.local"]`    |
+| `gatewayAPI.https.port`                 | Listener port on the Gateway the main route attaches to              | `443`                        |
+| `gatewayAPI.https.sectionName`          | Listener `sectionName` on the Gateway (optional)                     | `""`                         |
+| `gatewayAPI.pathType`                   | Path match type (`PathPrefix`, `Exact` or `RegularExpression`)       | `PathPrefix`                 |
+| `gatewayAPI.path`                       | Path to match within the URL structure                               | `/`                          |
+| `gatewayAPI.filters`                    | Additional `HTTPRoute` filters (e.g. `URLRewrite`, `RequestHeaderModifier`) | `[]`                    |
+| `gatewayAPI.httpsRedirect.enabled`      | Enable a second `HTTPRoute` that redirects HTTP traffic to HTTPS      | `true`                       |
+| `gatewayAPI.httpsRedirect.port`         | HTTP listener port on the Gateway to attach the redirect to           | `80`                         |
+| `gatewayAPI.httpsRedirect.sectionName`  | Listener `sectionName` on the Gateway (optional)                     | `""`                         |
+| `gatewayAPI.httpsRedirect.statusCode`   | Redirect HTTP status code                                             | `301`                        |
+
 ### Kafka
 
 | Parameter | Description | Default |
@@ -183,3 +204,12 @@ The configuration parameters in this section control the resources requested and
 | --------- | ----------- | ------- |
 | `nodeSelector` | Dictionary containing key-value-pairs to match labels on nodes. When defined pods will only be scheduled on nodes, that have each of the indicated key-value pairs as labels. Further information can be found in the [Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/assign-pod-node/) | `{}`
 | `tolerations`| Array containing taint references. When defined, pods can run on nodes, which would otherwise deny scheduling. Further information can be found in the [Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/) | `{}`
+| `topologySpreadConstraints` | Array of topology spread constraints controlling how Schema Registry pods are spread across the cluster (e.g. across nodes or zones). Further information can be found in the [Kubernetes documentation](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) | `[]`
+
+### Pod Disruption Budget
+
+| Parameter | Description | Default |
+| --------- | ----------- | ------- |
+| `podDisruptionBudget.enabled` | Enable a PodDisruptionBudget for Schema Registry | `false` |
+| `podDisruptionBudget.minAvailable` | Minimum number of pods that must be available during disruptions. Ignored if `maxUnavailable` is set. | `1` |
+| `podDisruptionBudget.maxUnavailable` | Maximum number of pods that can be unavailable during disruptions. Takes precedence over `minAvailable` when set. | `~` (unset) |
