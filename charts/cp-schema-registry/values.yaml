@@ -69,6 +69,24 @@ tolerations: []
 ## Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity
 affinity: {}
 
+## Pod topology spread constraints
+topologySpreadConstraints: []
+# - maxSkew: 1
+#   topologyKey: kubernetes.io/hostname
+#   whenUnsatisfiable: ScheduleAnyway
+#   labelSelector:
+#     matchLabels:
+#       app: cp-schema-registry
+
+## Pod Disruption Budget configuration
+podDisruptionBudget:
+  ## Enable Pod Disruption Budget
+  enabled: false
+  ## Minimum number of pods that must be available during disruptions
+  minAvailable: 1
+  ## Maximum number of pods that can be unavailable during disruptions
+  maxUnavailable: ~
+
 ## Privilege and access control settings for a Pod or Container
 ## https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 securityContext:
@@ -112,3 +130,33 @@ ingress:
   #  - secretName: chart-example-tls
   #    hosts:
   #      - chart-example.local
+
+## Gateway API HTTPRoute (alternative to ingress above). Opt-in: requires the
+## Gateway API CRDs and a Gateway controller to be installed.
+gatewayAPI:
+  enabled: false
+  annotations: {}
+  ## Parent Gateway that the HTTPRoute attaches to. The Gateway itself is a
+  ## shared resource and must be created separately (not by this chart).
+  parentRef:
+    name: radar-base-k8s-gateway
+    namespace: ""
+  ## Hostnames the HTTPRoutes accept requests for (must intersect the Gateway
+  ## listener hostnames).
+  hostnames:
+    - chart-example.local
+  ## HTTPS listener on the Gateway that the main route attaches to
+  https:
+    port: 443
+    sectionName: ""
+  ## Path match type (PathPrefix, Exact or RegularExpression)
+  pathType: PathPrefix
+  path: /
+  ## Additional HTTPRoute filters (e.g. URLRewrite, RequestHeaderModifier)
+  filters: []
+  ## HTTP->HTTPS redirect route (equivalent to nginx force-TLS behaviour)
+  httpsRedirect:
+    enabled: true
+    port: 80
+    sectionName: ""
+    statusCode: 301
