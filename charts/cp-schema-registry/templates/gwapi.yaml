@@ -34,9 +34,18 @@ spec:
   {{- end }}
   rules:
     - matches:
+      {{- if .Values.gatewayAPI.methods }}
+      {{- range .Values.gatewayAPI.methods }}
+        - path:
+            type: {{ $.Values.gatewayAPI.pathType | default "PathPrefix" }}
+            value: {{ $.Values.gatewayAPI.path | quote }}
+          method: {{ . }}
+      {{- end }}
+      {{- else }}
         - path:
             type: {{ .Values.gatewayAPI.pathType | default "PathPrefix" }}
             value: {{ .Values.gatewayAPI.path | quote }}
+      {{- end }}
       {{- with .Values.gatewayAPI.filters }}
       filters:
         {{- toYaml . | nindent 8 }}
