@@ -151,9 +151,38 @@ gatewayAPI:
     sectionName: ""
   ## Path match type (PathPrefix, Exact or RegularExpression)
   pathType: PathPrefix
-  path: /
-  ## Additional HTTPRoute filters (e.g. URLRewrite, RequestHeaderModifier)
-  filters: []
+  ## Path to match within the URL structure. Mirrors the ingress path above
+  ## ("/schema/?(.*)"), served off the shared base hostname rather than a
+  ## dedicated subdomain.
+  path: /schema
+  ## HTTP methods the route is restricted to (empty list matches all methods).
+  ## Equivalent to the ingress configuration-snippet `limit_except GET { deny all; }`,
+  ## which (per nginx) implicitly also allows HEAD, plus OPTIONS for CORS preflight.
+  methods:
+    - GET
+    - HEAD
+    - OPTIONS
+  ## Additional HTTPRoute filters (e.g. URLRewrite, RequestHeaderModifier).
+  ## Equivalent to the ingress annotations: strips the /schema prefix
+  ## (nginx.ingress.kubernetes.io/rewrite-target: /$1) and mirrors
+  ## nginx.ingress.kubernetes.io/enable-cors.
+  filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplacePrefixMatch
+          replacePrefixMatch: /
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        add:
+          - name: Access-Control-Allow-Origin
+            value: "*"
+          - name: Access-Control-Allow-Methods
+            value: "GET, OPTIONS"
+          - name: Access-Control-Allow-Headers
+            value: "DNT,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Content-Encoding"
+          - name: Access-Control-Max-Age
+            value: "1728000"
   ## HTTP->HTTPS redirect route (equivalent to nginx force-TLS behaviour)
   httpsRedirect:
     enabled: true
