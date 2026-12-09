@@ -274,6 +274,15 @@ entries:
   cp-schema-registry:
   - apiVersion: v1
     appVersion: 7.6.0
+    created: "2026-12-09T17:17:20.081682701Z"
+    description: A Helm chart for Confluent Schema Registry on Kubernetes
+    digest: 2731fb7a336a68c9c4b858ffd4900371d6635b29aff0136ab892520277913ba6
+    name: cp-schema-registry
+    urls:
+    - https://github.com/RADAR-base/cp-helm-charts/releases/download/cp-schema-registry-0.3.6/cp-schema-registry-0.3.6.tgz
+    version: 0.3.6
+  - apiVersion: v1
+    appVersion: 7.6.0
     created: "2026-12-03T15:50:33.622699163Z"
     description: A Helm chart for Confluent Schema Registry on Kubernetes
     digest: fd2af0bd974b809457d3e345de4958623eb09a80c2fc179e5b38ab3dda14104f
@@ -408,4 +417,4 @@ entries:
     urls:
     - https://github.com/RADAR-base/cp-helm-charts/releases/download/cp-zookeeper-0.1.0/cp-zookeeper-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T15:50:33.62283148Z"
+generated: "2026-12-09T17:17:20.081754123Z"
