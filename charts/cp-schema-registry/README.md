@@ -137,8 +137,9 @@ An `HTTPRoute` resource, as an alternative to the ingress above. Opt-in: require
 | `gatewayAPI.https.port`                 | Listener port on the Gateway the main route attaches to              | `443`                        |
 | `gatewayAPI.https.sectionName`          | Listener `sectionName` on the Gateway (optional)                     | `""`                         |
 | `gatewayAPI.pathType`                   | Path match type (`PathPrefix`, `Exact` or `RegularExpression`)       | `PathPrefix`                 |
-| `gatewayAPI.path`                       | Path to match within the URL structure                               | `/`                          |
-| `gatewayAPI.filters`                    | Additional `HTTPRoute` filters (e.g. `URLRewrite`, `RequestHeaderModifier`) | `[]`                    |
+| `gatewayAPI.path`                       | Path to match within the URL structure                               | `/schema`                    |
+| `gatewayAPI.methods`                    | HTTP methods the route is restricted to (empty list matches all methods) | `[GET, HEAD, OPTIONS]`   |
+| `gatewayAPI.filters`                    | Additional `HTTPRoute` filters (e.g. `URLRewrite`, `RequestHeaderModifier`) | see [values.yaml](values.yaml) for details |
 | `gatewayAPI.httpsRedirect.enabled`      | Enable a second `HTTPRoute` that redirects HTTP traffic to HTTPS      | `true`                       |
 | `gatewayAPI.httpsRedirect.port`         | HTTP listener port on the Gateway to attach the redirect to           | `80`                         |
 | `gatewayAPI.httpsRedirect.sectionName`  | Listener `sectionName` on the Gateway (optional)                     | `""`                         |
